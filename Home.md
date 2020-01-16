@@ -1,7 +1,7 @@
 Welcome to the readr-restful wiki!
 
 # Table of Content
-[Package Layout](#package-layout)
+- [Package Layout](#package-layout)
 
 ## Package layout
 - pkg: use for public services.
