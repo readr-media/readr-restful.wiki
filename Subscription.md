@@ -3,7 +3,17 @@ Subscription is dedicated to monthly subscription function. It is largely integr
 # Table of Contents
 - [Modularity](#Modularity)
 
-Modularity
+## Modularity
 ------
-Subscription depends on interface largely to realize its pluggable modularity.
+Subscription depends on interface largely to realize its pluggable modularity. It relies on there domain: database layer, payments package, and invoice package. They all are replaceable.
+
+For the time being, we use MySQL, Tappay, and ezPay as the three services in the back. 
+
+### Dependencies
+- Tappay: `/pkg/payment/tappay`
+- ezPay: `/pkg/invoice/ezPay`
+- 
+
+### Package layout
+
 
