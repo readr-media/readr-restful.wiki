@@ -124,9 +124,7 @@ This endpoint provides a handler to add information about a new subscriber. The 
 		"item_unit": ["月"],
 		"carrier_type":"",
 		"carrier_num": "",
-		"carrier_title":"",
-		"carrier_ubn": "",
-		"buyer_name": "ww",
+		"buyer_name": "wonderwoman",
 		"item_price": [30],
 		"item_count": [1]
 	}
@@ -142,28 +140,32 @@ This endpoint provides a handler to add information about a new subscriber. The 
 #### payment_infos
 `payment_infos` records necessary information to finish payment procedure. In the object above is the example for Tappay. the meaning of those fields are as follows:
 
-- `prime`(**required**): the prime token retrieved from Tappay by frontend
-- `currency`: default **TWD** by Tappay
-- `details`(**required**): description about this transaction
+- `prime`(**required**): *(string)* the prime token retrieved from Tappay by frontend
+- `currency`: *(string)* default **TWD** by Tappay
+- `details`(**required**): *(string)* description about this transaction
 
 In `cardholder` object, the information will be send to fraud detector. Those fields are required:
 
-- `phone_number`(**required**): phone number of the payer
-- `name`(**required**): name of the payer
-- `email`(**required**): email of the payer
+- `phone_number`(**required**): *(string)* phone number of the payer
+- `name`(**required**): *(string)* name of the payer
+- `email`(**required**): *(string)* email of the payer
 
 #### invoice_infos
 `invoice_infos` records the necessary information for our invoice service. The example above demonstrate how to do it with ezPay:
 
-- `item_name`: *(array[string])* indicates names for each purchased item.
-- `item_unit`: *(array[string])* indicates the corresponding unit for each `item_count`
-- `carrier_type`:"",
-- `carrier_num`: "",
-- `carrier_title`:"",
-- `carrier_ubn`: "",
-- `buyer_name`: "ww",
-- `item_price`: *(array[int])* indicates the price for each item
-- `item_count`: *(array[int])* indicates the amount for each purchase item
+- `item_name`(**required**): *(array[string])* indicates names for each purchased item
+- `item_unit`(**required**): *(array[string])* indicates the corresponding unit for each `item_count`
+- `carrier_type`: *(string)* applicable when `category=B2C`,
+	- "0"=手機條碼載具
+	- "1"=自然人憑證條碼載具
+	- "2"=ezPay 電子發票載具
+- `carrier_num`: *(string)* required when carrier_type is filled,
+- `love_code`: *(string)* Donate code
+- `buyer_ubn`: *(string)* Set when `category=B2B`
+- `buyer_address`: *(string)* buyer's address
+- `buyer_name`: *(string)* buyer's name
+- `item_price`(**required**): *(array[int])* indicates the price for each item
+- `item_count`(**required**): *(array[int])* indicates the amount for each purchase item
 
 <!-- TODO: use subscription id seems to be strange -->
 ### PUT `/subscriptions/{id}`
