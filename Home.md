@@ -68,7 +68,7 @@ In `promotion.go` you could find the line
 //go:generate mockgen -package=mock -destination=mock/mock.go github.com/readr-media/readr-restful/pkg/promotion DataLayer
 ```
 **notice there is no space between `//` and `go:generate...`
-Then you could use `go generate ./...` under the root path of the service. This will find every interface denoted to be mocked and generate the mock files in the assigned path
+Then you could use `go generate ./...` under the root path of the service. This will find every interface denoted to be mocked and generate the mock files in the assigned path**
 
 ## Notes
 ### Disabled `cgo` when testing
